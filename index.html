@@ -382,6 +382,15 @@
               <div class="text-xs text-on-surface-variant font-label mt-0.5">온디바이스 경량화</div>
             </div>
           </div>
+
+          <!-- Download CV Button -->
+          <div class="mt-8">
+            <button id="download-cv-btn"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-primary-container text-on-primary rounded-xl font-headline font-bold text-sm hover:opacity-90 active:scale-[0.97] transition-all duration-200">
+              <span class="material-symbols-outlined text-lg">download</span>
+              DOWNLOAD CV
+            </button>
+          </div>
         </div>
       </section>
 
@@ -618,6 +627,14 @@
 
     // 초기 활성화
     setActive('profile');
+
+    /* ── Download CV ── */
+    document.getElementById('download-cv-btn').addEventListener('click', () => {
+      const confirmed = confirm('이력서를 PDF로 다운로드하시겠습니까?');
+      if (confirmed) {
+        window.print();
+      }
+    });
   </script>
 
   <!-- Shared utility class styles via Tailwind @apply workaround -->
